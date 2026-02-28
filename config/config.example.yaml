@@ -1,0 +1,76 @@
+# Luna 配置文件
+# 复制此文件为 config.yaml 并填入你的配置
+
+# 股票池
+stocks:
+  - symbol: "603993"
+    name: "洛阳钼业"
+    strategy: "dual-ma"
+    params:
+      fastPeriod: 10
+      slowPeriod: 30
+    # 盘中分时策略（可选）
+    intraday:
+      enabled: false
+      strategy: "combo-dual-ma"
+      klt: 5                     # 5分钟线
+      params:
+        dailyFast: 10
+        dailySlow: 30
+        intradayFast: 5
+        intradaySlow: 13
+
+  - symbol: "688981"
+    name: "中芯国际"
+    strategy: "dual-ma"
+    params:
+      fastPeriod: 10
+      slowPeriod: 30
+
+# 数据
+data:
+  historyYears: 3          # 初始化拉取几年的历史数据
+  adjust: "qfq"            # 前复权
+
+# 数据库
+database:
+  host: "localhost"
+  port: 5432
+  user: "postgres"
+  password: "postgres"
+  database: "luna"
+
+# 回测
+backtest:
+  initialCash: 100000
+  commissionRate: 0.0003     # 万三
+  stampTaxRate: 0.001        # 千一（仅卖出）
+  slippage: 0.002            # 0.2%
+
+# 交易
+trading:
+  mode: "paper"              # paper | notify_only
+  risk:
+    maxPositionPct: 0.25     # 单股最大仓位
+    maxTotalPositionPct: 0.80
+
+# 通知
+notify:
+  channels:
+    - type: "console"
+
+    # - type: "wechat"
+    #   sendkey: "YOUR_SENDKEY"
+
+    # - type: "telegram"
+    #   botToken: "YOUR_TOKEN"
+    #   chatId: "YOUR_CHAT_ID"
+
+# 调度
+scheduler:
+  strategyRunTime: "15:30"
+  timezone: "Asia/Shanghai"
+  # 盘中分时策略调度
+  intraday:
+    enabled: false               # 是否启用盘中定时任务
+    intervalMinutes: 5           # 检查间隔（分钟）
